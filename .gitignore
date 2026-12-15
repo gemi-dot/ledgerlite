@@ -1,0 +1,19 @@
+# COBOL build and run output
+cobol/bin/*
+!cobol/bin/.gitkeep
+cobol/output/*
+!cobol/output/.gitkeep
+cobol/runs/
+
+# Python / Django
+__pycache__/
+*.pyc
+.venv/
+backend/db.sqlite3
+
+# Next.js
+node_modules/
+.next/
+
+.env
+.DS_Store
