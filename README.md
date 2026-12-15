@@ -1,6 +1,6 @@
 # LedgerLite
 
-A mini core-banking system: a **GnuCOBOL** end-of-day batch engine, a **Django REST** backend, and (next) a **Next.js** front end.
+A mini core-banking system: a **GnuCOBOL** end-of-day batch engine, a **Django REST** backend, and a **Next.js** front end.
 
 Tellers enter transactions during the day. They stay *pending* until an admin runs the end-of-day batch, the way real banks work: Django exports the data to fixed-width files, the COBOL program posts it, and Django imports the results.
 
@@ -20,7 +20,7 @@ ledgerlite/
     run.sh       compile + run on the samples
     runs/        one folder per batch run from Django (generated)
   backend/       Django REST API (see backend/README.md)
-  frontend/      Next.js (coming next)
+  frontend/      Next.js pages for customers, tellers and admins (see frontend/README.md)
 ```
 
 ## Record layouts
@@ -47,7 +47,15 @@ ledgerlite/
 The program opens logical names (`ACCTIN`, `TXNIN`, `ACCTOUT`, `TXNSTAT`, `REJECTS`, `REPORT`). GnuCOBOL looks up `DD_<name>` environment variables to find the real file, so Django can point each run at its own folder, just as JCL does on a mainframe.
 
 ## Quick start
+Run each in its own Terminal window:
+
 ```bash
-./cobol/run.sh           # COBOL on its own, with the sample files
+# 1. The API (see backend/README.md for first-time setup)
+cd backend && source .venv/bin/activate && python manage.py runserver
+
+# 2. The web app (see frontend/README.md)
+cd frontend && npm run dev
 ```
-Then follow `backend/README.md` to run the API.
+Open http://localhost:3000 and log in as `admin` / `admin12345`.
+
+To try the COBOL program on its own with the sample files: `./cobol/run.sh`
