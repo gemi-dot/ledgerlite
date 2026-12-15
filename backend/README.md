@@ -4,7 +4,7 @@
 Needs Python 3.12+ and GnuCOBOL (`cobc --version` should work).
 
 ```bash
-cd ~/SoftWorks/ledgerlite/backend
+cd ~/Desktop/SoftWorks/ledgerlite/backend
 python3 -m venv .venv
 source .venv/bin/activate          # run this every time you open a new Terminal
 pip install -r requirements.txt
